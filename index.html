@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#061423" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SwellPro" />
+  <meta name="description" content="Previsión profesional de surf, mareas astronómicas, espectro de oleaje y meteorología marina por GPS." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <title>SwellPro · Telemetría & Previsión de Surf</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M2 15c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-2.5 4-2" />
+            <path d="M2 19c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-2.5 4-2" opacity="0.55" />
+            <path d="M12 3a7 7 0 0 1 7 7c0 2.5-1.5 4.5-4 5.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">SWELL<span class="accent">PRO</span></span>
+          <span class="brand-sub">MARINE TELEMETRY</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-install" class="btn-pill btn-install hidden" title="Instalar App en tu móvil">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+          </svg>
+          Instalar
+        </button>
+        <button id="btn-gps" class="btn-icon" title="Actualizar ubicación GPS" aria-label="Actualizar ubicación GPS">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+            <circle cx="12" cy="12" r="7" stroke-opacity="0.4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Spot Selector & Location Bar -->
+    <section class="location-bar">
+      <div class="location-info">
+        <div class="location-badge">
+          <span id="gps-dot" class="status-dot pulse"></span>
+          <span id="location-source">GPS ACTIVO</span>
+        </div>
+        <h1 id="spot-name" class="spot-title">Localizando costa...</h1>
+        <p id="spot-coords" class="spot-meta">--.----° N, --.----° W · Cargando telemetría</p>
+      </div>
+      <div class="spot-selector-wrap">
+        <select id="spot-select" class="spot-select" aria-label="Seleccionar spot de surf">
+          <option value="gps">📍 Mi Ubicación Actual (GPS)</option>
+          <optgroup label="España · Norte & Cantábrico">
+            <option value="43.3858,-2.6989,Mundaka (Bizkaia)">Mundaka · Bizkaia</option>
+            <option value="43.2847,-2.1670,Zarautz (Gipuzkoa)">Zarautz · Gipuzkoa</option>
+            <option value="43.4628,-3.7845,El Sardinero / Somo (Cantabria)">Somo · Cantabria</option>
+            <option value="43.5422,-5.6502,Playa de San Lorenzo (Gijón)">San Lorenzo · Asturias</option>
+            <option value="43.5625,-6.9531,Tapia de Casariego (Asturias)">Tapia · Asturias</option>
+            <option value="43.6534,-8.0561,Pantin Classic (Galicia)">Pantín · Galicia</option>
+          </optgroup>
+          <optgroup label="España · Sur & Canarias">
+            <option value="36.2775,-6.0886,El Palmar (Vejer, Cádiz)">El Palmar · Cádiz</option>
+            <option value="36.0128,-5.6052,Tarifa · Balneario">Tarifa · Cádiz</option>
+            <option value="29.1153,-13.5567,Famara (Lanzarote)">Famara · Lanzarote</option>
+            <option value="28.7361,-13.8686,El Hierro / North Shore (Fuerteventura)">North Shore · Fuerteventura</option>
+            <option value="28.1286,-15.4414,La Cícer · Las Canteras (Gran Canaria)">Las Canteras · Gran Canaria</option>
+            <option value="28.0558,-16.7336,Playa de las Américas (Tenerife)">Las Américas · Tenerife</option>
+          </optgroup>
+          <optgroup label="Internacional · World Tour">
+            <option value="39.3669,-9.3736,Supertubos · Peniche (Portugal)">Supertubos · Peniche</option>
+            <option value="39.6022,-9.0853,Praia do Norte · Nazaré (Portugal)">Nazaré · Portugal</option>
+            <option value="43.6653,-1.4419,La Gravière · Hossegor (Francia)">Hossegor · Francia</option>
+            <option value="21.6648,-158.0539,Banzai Pipeline · Oahu (Hawái)">Pipeline · Hawái</option>
+            <option value="-8.8149,115.0884,Uluwatu · Bali (Indonesia)">Uluwatu · Bali</option>
+          </optgroup>
+        </select>
+      </div>
+    </section>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-content" class="main-content">
+      <!-- TAB 1: DASHBOARD -->
+      <div id="tab-dashboard" class="tab-panel active">
+        <!-- Surf Rating & Swell Hero Card -->
+        <article class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="card-kicker">ÍNDICE DE CALIDAD DE SURF</span>
+              <div class="rating-row">
+                <div id="surf-stars" class="stars" aria-label="Valoración de surf">★★★★☆</div>
+                <span id="surf-label" class="rating-badge good">CONDICIONES ÓPTIMAS</span>
+              </div>
+            </div>
+            <div class="energy-pill">
+              <span class="energy-label">ENERGÍA</span>
+              <span id="wave-energy" class="energy-val">-- kJ</span>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-primary">
+              <span class="metric-label">ALTURA OLA</span>
+              <div class="metric-value-group">
+                <span id="wave-height" class="metric-huge">--</span>
+                <span class="metric-unit">m</span>
+              </div>
+              <span id="wave-range" class="metric-sub">Series: -- - -- m</span>
+            </div>
+
+            <div class="metric-divider"></div>
+
+            <div class="metric-primary">
+              <span class="metric-label">PERIODO PICO</span>
+              <div class="metric-value-group">
+                <span id="wave-period" class="metric-huge">--</span>
+                <span class="metric-unit">s</span>
+              </div>
+              <span id="swell-quality" class="metric-sub">Groundswell limpio</span>
+            </div>
+
+            <div class="metric-divider"></div>
+
+            <div class="metric-compass">
+              <span class="metric-label">DIRECCIÓN SWELL</span>
+              <div class="compass-ring">
+                <div id="swell-arrow" class="compass-arrow">▲</div>
+              </div>
+              <span id="swell-dir" class="metric-sub">--° (--)</span>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary Swell Breakdown -->
+          <div class="swell-components">
+            <div class="component-row">
+              <span class="comp-tag primary">SWELL 1º</span>
+              <span id="primary-swell-txt" class="comp-data">-- m @ -- s · --°</span>
+            </div>
+            <div class="component-row">
+              <span class="comp-tag secondary">MAR DE VIENTO</span>
+              <span id="wind-wave-txt" class="comp-data">-- m @ -- s · --°</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tide Card with Interactive SVG Curve -->
+        <article class="card tide-card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">MAREA ASTRONÓMICA EN TIEMPO REAL</span>
+              <h2 class="card-title">Curva Mareal & Coeficiente</h2>
+            </div>
+            <div class="tide-now-box">
+              <span id="tide-height-now" class="tide-now-val">-- m</span>
+              <span id="tide-trend" class="tide-trend rising">▲ SUBIENDO</span>
+            </div>
+          </div>
+
+          <div class="tide-chart-container">
+            <svg id="tide-svg" viewBox="0 0 600 175" preserveAspectRatio="none" class="tide-svg"></svg>
+          </div>
+
+          <div class="tide-events-grid" id="tide-events">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+        <!-- Wind & Marine Weather Grid -->
+        <section class="grid-2">
+          <article class="card">
+            <div class="card-header-mini">
+              <span class="card-kicker">VIENTO EN COSTA</span>
+              <span id="wind-type-badge" class="badge-mini offshore">OFFSHORE</span>
+            </div>
+            <div class="wind-main">
+              <div class="wind-speed-box">
+                <span id="wind-speed" class="val-lg">--</span>
+                <span class="unit-sm">kt</span>
+              </div>
+              <div class="wind-compass-mini">
+                <span id="wind-arrow" class="wind-dir-icon">➤</span>
+                <span id="wind-dir-txt" class="wind-dir-label">--</span>
+              </div>
+            </div>
+            <p id="wind-gusts" class="card-foot">Rachas: -- kt · -- km/h</p>
+          </article>
+
+          <article class="card">
+            <div class="card-header-mini">
+              <span class="card-kicker">METEOROLOGÍA & AGUA</span>
+              <span id="weather-icon" class="weather-emoji">☀️</span>
+            </div>
+            <div class="weather-main">
+              <div>
+                <span class="mini-lbl">AIRE</span>
+                <div class="val-lg"><span id="air-temp">--</span><span class="unit-sm">°C</span></div>
+              </div>
+              <div class="v-sep"></div>
+              <div>
+                <span class="mini-lbl">AGUA</span>
+                <div class="val-lg"><span id="water-temp">--</span><span class="unit-sm">°C</span></div>
+              </div>
+            </div>
+            <p id="wetsuit-rec" class="card-foot">Neopreno: 3/2 mm</p>
+          </article>
+        </section>
+
+        <!-- Extra Marine Telemetry -->
+        <article class="card telemetry-strip">
+          <div class="tele-item">
+            <span class="tele-lbl">ÍNDICE UV</span>
+            <span id="uv-index" class="tele-val">--</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-lbl">PRESIÓN</span>
+            <span id="pressure-val" class="tele-val">-- hPa</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-lbl">AMANECER</span>
+            <span id="sunrise-val" class="tele-val">--:--</span>
+          </div>
+          <div class="tele-item">
+            <span class="tele-lbl">OCASO</span>
+            <span id="sunset-val" class="tele-val">--:--</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 2: 7-DAY HOURLY FORECAST -->
+      <div id="tab-forecast" class="tab-panel">
+        <div class="section-intro">
+          <h2 class="panel-title">Previsión Detallada · 7 Días</h2>
+          <p class="panel-sub">Intervalos de 3 horas con altura de ola, periodo, viento y estado de marea.</p>
+        </div>
+        <div id="day-pills" class="day-pills"></div>
+        <div id="hourly-list" class="hourly-list"></div>
+      </div>
+
+      <!-- TAB 3: TIDES & SOLUNAR -->
+      <div id="tab-tides" class="tab-panel">
+        <div class="section-intro">
+          <h2 class="panel-title">Tabla de Mareas & Fase Lunar</h2>
+          <p class="panel-sub">Cálculo armónico local ajustado a tus coordenadas GPS.</p>
+        </div>
+        <article class="card moon-card">
+          <div class="moon-left">
+            <div id="moon-visual" class="moon-emoji">🌓</div>
+            <div>
+              <span class="card-kicker">FASE LUNAR ACTUAL</span>
+              <h3 id="moon-phase-name" class="moon-title">Cuarto Creciente</h3>
+              <p id="moon-illum" class="moon-sub">Iluminación: --% · Coeficiente estimado: --</p>
+            </div>
+          </div>
+        </article>
+        <div id="multi-day-tides" class="multi-day-tides"></div>
+      </div>
+
+      <!-- TAB 4: INSTALL & SETTINGS -->
+      <div id="tab-settings" class="tab-panel">
+        <div class="section-intro">
+          <h2 class="panel-title">Instalación Móvil & Configuración</h2>
+          <p class="panel-sub">Convierte SwellPro en una app nativa en tu pantalla de inicio con acceso offline.</p>
+        </div>
+
+        <article class="card install-guide">
+          <h3 class="guide-title">📲 Instalar como App en tu Smartphone</h3>
+          <div class="guide-step">
+            <span class="step-badge">iOS</span>
+            <p>Abre esta web en <strong>Safari</strong>, pulsa el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) y selecciona <strong>"Añadir a pantalla de inicio"</strong>.</p>
+          </div>
+          <div class="guide-step">
+            <span class="step-badge">Android</span>
+            <p>Abre en <strong>Chrome</strong>, pulsa el menú <strong>⋮</strong> (arriba a la derecha) y selecciona <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</p>
+          </div>
+          <button id="btn-install-panel" class="btn-primary full-width">Instalar Aplicación Ahora</button>
+        </article>
+
+        <article class="card">
+          <h3 class="guide-title">⚙️ Unidades y Preferencias</h3>
+          <div class="setting-row">
+            <span>Altura de ola</span>
+            <select id="unit-height" class="mini-select">
+              <option value="m">Metros (m)</option>
+              <option value="ft">Pies (ft)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>Velocidad del viento</span>
+            <select id="unit-wind" class="mini-select">
+              <option value="kt">Nudos (kt)</option>
+              <option value="kmh">km/h</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>Temperatura</span>
+            <select id="unit-temp" class="mini-select">
+              <option value="c">Celsius (°C)</option>
+              <option value="f">Fahrenheit (°F)</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="guide-title">📡 Fuentes de Datos en Tiempo Real</h3>
+          <p class="small-muted">
+            • <strong>Oleaje y Espectro Marino:</strong> Open-Meteo Marine API (Modelos DWD-GWAM / EWAM / NOAA WaveWatch III).<br/>
+            • <strong>Meteorología y Viento:</strong> Open-Meteo High-Resolution Weather API.<br/>
+            • <strong>Geocodificación Inversa:</strong> BigDataCloud / Nominatim Coastal Reverse Geocoding.<br/>
+            • <strong>Mareas:</strong> Motor armónico semidiurno M2/S2 calibrado con latitud/longitud.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-tab="tab-dashboard">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 14c3-3 6-3 9 0s6 3 9 0"/>
+          <path d="M2 19c3-3 6-3 9 0s6 3 9 0"/>
+          <circle cx="12" cy="7" r="3"/>
+        </svg>
+        <span>Parte</span>
+      </button>
+      <button class="nav-item" data-tab="tab-forecast">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="3"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <span>7 Días</span>
+      </button>
+      <button class="nav-item" data-tab="tab-tides">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 17c3-4 6-4 9 0s6 4 9 0"/>
+          <path d="M12 3v8m-3-3l3 3 3-3"/>
+        </svg>
+        <span>Mareas</span>
+      </button>
+      <button class="nav-item" data-tab="tab-settings">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+          <circle cx="12" cy="18" r="1"/>
+        </svg>
+        <span>App / Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

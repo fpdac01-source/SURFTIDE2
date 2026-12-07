@@ -1,0 +1,20 @@
+{
+  "name": "SwellPro · Surf, Mareas & Previsión Marina",
+  "short_name": "SwellPro",
+  "description": "Aplicación profesional de surf instalable en móvil con mareas en tiempo real, condiciones de oleaje y meteorología por GPS.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050f1a",
+  "theme_color": "#061423",
+  "lang": "es",
+  "categories": ["sports", "weather", "navigation"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
